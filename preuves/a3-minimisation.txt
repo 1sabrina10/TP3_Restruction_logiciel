@@ -1,0 +1,10 @@
+A3 - minimisation
+Emis : reference, station.depart/arrivee, velo, abonne.domaine, duree.minutes,
+montant.centimes, etape, cause, statut, geste, issue.
+Non emis : adresse e-mail complete, mot de passe, empreinte SHA-256,
+en-tete Authorization, corps des requetes et reponses.
+Conserve et justifie : abonne.domaine (necessaire a Q3, partage par de nombreux
+abonnes, impossible a reduire sans perdre l'information).
+Cardinalite : reference unique -> journal seulement, jamais metrique ni nom de span.
+Limite : la pile de ParcIndisponible reprend le message du parc (code de station).
+Sentinelle (journaux) : OK sur 2 fichiers. Controle Jaeger a refaire apres B1.

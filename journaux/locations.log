@@ -1,0 +1,68 @@
+
+> velos-tp3@1.0.0 locations:otel
+> node scripts/demarrer.mjs locations -javaagent:observabilite/agent/opentelemetry-javaagent.jar -Dotel.service.name=locations -Dotel.exporter.otlp.endpoint=http://localhost:4317 -Dotel.exporter.otlp.protocol=grpc -Dotel.metrics.exporter=none -Dotel.logs.exporter=none
+
+demarrage du service « locations » sur le port 8080 — Ctrl-C pour arreter
+arguments JVM supplementaires : -javaagent:observabilite/agent/opentelemetry-javaagent.jar -Dotel.service.name=locations -Dotel.exporter.otlp.endpoint=http://localhost:4317 -Dotel.exporter.otlp.protocol=grpc -Dotel.metrics.exporter=none -Dotel.logs.exporter=none
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[otel.javaagent 2026-12-02 21:45:24:835 +0100] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.32.0
+21:45:38.111 INFO  trace_id= span_id= h.t.l.Application Starting Application v1.0.0 using Java 25.0.5.1 with PID 50770 (/home/user/velos-tp3-travail/tp3/locations/target/locations.jar started by user in /home/user/velos-tp3-travail/tp3) 
+21:45:38.166 INFO  trace_id= span_id= h.t.l.Application No active profile set, falling back to 1 default profile: "default" 
+21:45:48.799 INFO  trace_id= span_id= h.t.l.Application Started Application in 12.11 seconds (process running for 24.541) 
+21:46:54.641 INFO  trace_id=6d1aac6a60b1fd04dd06ed09a503ae1b span_id=844f25caf04de4bf h.t.l.s.ServiceLocations location.ouverte reference="L-0001" station.depart="ST-COMEDIE" velo="V-0006" abonne.domaine="etu.umontpellier.fr"
+21:46:55.597 INFO  trace_id=66668c3ca9759fe1ce5ef02c734a2a2b span_id=29c8f301bcf6f9ea h.t.l.s.ServiceLocations location.restituee reference="L-0001" station.arrivee="ST-ARCEAUX" duree.minutes="1" montant.centimes="105"
+21:46:55.683 WARN  trace_id=71c1065d907e7494a7d8a23c2d7219ea span_id=e61596bb196642fe h.t.l.a.GestionErreurs location.refusee etape="parc" cause="MouvementRefuse" statut="409"
+21:46:55.718 ERROR trace_id=912f75634896f3a12d38cabfb9a6ea58 span_id=f4e7e40dbe306a46 h.t.l.a.GestionErreurs location.refusee etape="parc" cause="ParcIndisponible" statut="503"
+hai913i.tp3.locations.parc.ParcIndisponible: station hors service : ST-PEYROU
+	at hai913i.tp3.locations.parc.ClientParcHttp.traduire(ClientParcHttp.java:120)
+	at hai913i.tp3.locations.parc.ClientParcHttp.retirer(ClientParcHttp.java:67)
+	at hai913i.tp3.locations.service.ServiceLocations.ouvrir(ServiceLocations.java:81)
+	at hai913i.tp3.locations.api.LocationsController.ouvrir(LocationsController.java:55)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.servlet.v6_0.OpenTelemetryHandlerMappingFilter.doFilter(OpenTelemetryHandlerMappingFilter.java:78)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+21:46:55.753 WARN  trace_id=f12166118c178585493ee8d56659ff7e span_id=4fa1d3543fb8f820 h.t.l.a.GestionErreurs location.refusee etape="parc" cause="StationInconnue" statut="404"
+21:46:55.764 WARN  trace_id=7b03a91d4a5e02f319d3149f26265aa7 span_id=755fc98b45d2e309 h.t.l.a.GestionErreurs location.refusee etape="abonne" cause="AbonneRefuse" statut="401"
+21:46:55.778 WARN  trace_id=6e5e0f7d8221bb971e73abbc50505df1 span_id=8763300a942f4527 h.t.l.a.GestionErreurs location.refusee etape="restitution" cause="LocationDejaCloturee" statut="409"

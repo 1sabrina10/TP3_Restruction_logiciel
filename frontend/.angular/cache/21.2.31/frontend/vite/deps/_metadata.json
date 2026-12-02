@@ -1,0 +1,100 @@
+{
+  "hash": "a643db05",
+  "configHash": "cebcd4bb",
+  "lockfileHash": "d85c1b05",
+  "browserHash": "423b34f8",
+  "optimized": {
+    "@angular/common/http": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "6f26c06b",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "d4a84762",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "1a7db92c",
+      "needsInterop": false
+    },
+    "@opentelemetry/api": {
+      "src": "../../../../../../node_modules/@opentelemetry/api/dist/index.mjs",
+      "file": "@opentelemetry_api.js",
+      "fileHash": "f359e40a",
+      "needsInterop": false
+    },
+    "@opentelemetry/context-zone": {
+      "src": "../../../../../../node_modules/@opentelemetry/context-zone/build/esm/index.js",
+      "file": "@opentelemetry_context-zone.js",
+      "fileHash": "c8c08b75",
+      "needsInterop": false
+    },
+    "@opentelemetry/exporter-trace-otlp-http": {
+      "src": "../../../../../../node_modules/@opentelemetry/exporter-trace-otlp-http/build/esm/index.js",
+      "file": "@opentelemetry_exporter-trace-otlp-http.js",
+      "fileHash": "77773725",
+      "needsInterop": false
+    },
+    "@opentelemetry/instrumentation": {
+      "src": "../../../../../../node_modules/@opentelemetry/instrumentation/build/esm/index.js",
+      "file": "@opentelemetry_instrumentation.js",
+      "fileHash": "f1c61b48",
+      "needsInterop": false
+    },
+    "@opentelemetry/instrumentation-fetch": {
+      "src": "../../../../../../node_modules/@opentelemetry/instrumentation-fetch/build/esm/index.js",
+      "file": "@opentelemetry_instrumentation-fetch.js",
+      "fileHash": "94b28da6",
+      "needsInterop": false
+    },
+    "@opentelemetry/resources": {
+      "src": "../../../../../../node_modules/@opentelemetry/resources/build/esm/index.js",
+      "file": "@opentelemetry_resources.js",
+      "fileHash": "7c3b0869",
+      "needsInterop": false
+    },
+    "@opentelemetry/sdk-trace-web": {
+      "src": "../../../../../../node_modules/@opentelemetry/sdk-trace-web/build/esm/index.js",
+      "file": "@opentelemetry_sdk-trace-web.js",
+      "fileHash": "d3860fbe",
+      "needsInterop": false
+    },
+    "rxjs": {
+      "src": "../../../../../../node_modules/rxjs/dist/esm5/index.js",
+      "file": "rxjs.js",
+      "fileHash": "5ae82e47",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-QDQVX442": {
+      "file": "chunk-QDQVX442.js"
+    },
+    "chunk-L7V5UDV5": {
+      "file": "chunk-L7V5UDV5.js"
+    },
+    "chunk-GEBJETWL": {
+      "file": "chunk-GEBJETWL.js"
+    },
+    "chunk-7KPTDKSP": {
+      "file": "chunk-7KPTDKSP.js"
+    },
+    "chunk-INOIZCX6": {
+      "file": "chunk-INOIZCX6.js"
+    },
+    "chunk-UKLOOAML": {
+      "file": "chunk-UKLOOAML.js"
+    },
+    "chunk-QGBBNVDR": {
+      "file": "chunk-QGBBNVDR.js"
+    },
+    "chunk-FDMHZOCR": {
+      "file": "chunk-FDMHZOCR.js"
+    }
+  }
+}

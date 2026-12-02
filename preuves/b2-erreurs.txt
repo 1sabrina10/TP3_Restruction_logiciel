@@ -1,0 +1,34 @@
+##### 401 : abonné refusé
+
+trace 1c990cb1958df2e100b01f2e1aee61c0   2 span(s)
+--------------------------------------------------------------------------------------------
+POST /locations                                   6.2 ms  100 %  ####################  locations
+  ouverture-location                              0.7 ms   11 %  ##..................  locations  ERREUR
+--------------------------------------------------------------------------------------------
+services traverses : locations
+tracers : io.opentelemetry.tomcat-10.0 | io.opentelemetry.opentelemetry-instrumentation-annotations-1.16
+trace 1c990cb1958df2e100b01f2e1aee61c0 : 1 ligne(s) de journaux/locations.log
+--------------------------------------------------------------------------------------------
+   67 | 21:39:49.154 WARN  trace_id=1c990cb1958df2e100b01f2e1aee61c0 span_id=dd37ee30bb164158 h.t.l.a.GestionErreurs location.refusee etape="abonne" cause="AbonneRefuse" statut="401"
+
+##### 503 : station hors service
+
+trace 0f03953a7f89f14bf2c723f2f560d1f7   8 span(s)
+--------------------------------------------------------------------------------------------
+POST /locations                                  29.7 ms  100 %  ####################  locations  ERREUR
+  ouverture-location                             18.5 ms   62 %  ############........  locations  ERREUR
+    POST                                         12.7 ms   43 %  #########...........  locations  ERREUR
+      POST /stations/{code}/retrait               8.6 ms   29 %  ######..............  parc  ERREUR
+        StationJpa.findById                       3.1 ms   10 %  ##..................  parc
+          Session.find hai913i.tp3.parc.depo      1.7 ms    6 %  #...................  parc
+            SELECT parc.station                   0.4 ms    2 %  #...................  parc
+          Transaction.commit                      0.3 ms    1 %  #...................  parc
+--------------------------------------------------------------------------------------------
+services traverses : parc, locations
+tracers : io.opentelemetry.spring-data-1.8 | io.opentelemetry.jdbc | io.opentelemetry.tomcat-10.0 | io.opentelemetry.hibernate-6.0 | io.opentelemetry.java-http-client | io.opentelemetry.opentelemetry-instrumentation-annotations-1.16
+trace 0f03953a7f89f14bf2c723f2f560d1f7 : 1 ligne(s) de journaux/locations.log
+--------------------------------------------------------------------------------------------
+   16 | 21:39:49.134 ERROR trace_id=0f03953a7f89f14bf2c723f2f560d1f7 span_id=901ba7f79e34e78e h.t.l.a.GestionErreurs location.refusee etape="parc" cause="ParcIndisponible" statut="503"
+trace 0f03953a7f89f14bf2c723f2f560d1f7 : 1 ligne(s) de journaux/parc.log
+--------------------------------------------------------------------------------------------
+   14 | 21:39:49.125 WARN  trace_id=0f03953a7f89f14bf2c723f2f560d1f7 span_id=407b2a82ac5ca0f1 h.t.p.a.GestionErreurs mouvement.refuse cause="STATION_HORS_SERVICE" statut="503"

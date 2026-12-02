@@ -1,0 +1,23 @@
+
+trace 343f6e3899f7eb2a833bcf2301f5c0cd   17 span(s)
+--------------------------------------------------------------------------------------------
+GET /locations/{reference}/rapport              522.6 ms  100 %  ####################  locations
+  LocationJpa.findById                            2.3 ms    0 %  #...................  locations
+    Session.find hai913i.tp3.locations.depot      1.2 ms    0 %  #...................  locations
+      SELECT locations.location                   0.2 ms    0 %  #...................  locations
+    Transaction.commit                            0.2 ms    0 %  #...................  locations
+  GET                                           514.0 ms   98 %  ####################  locations
+    GET /stations/{code}/indice-rotation        510.0 ms   98 %  ####################  parc
+      StationJpa.findById                         2.0 ms    0 %  #...................  parc
+        Session.find hai913i.tp3.parc.depot.      0.9 ms    0 %  #...................  parc
+          SELECT parc.station                     0.2 ms    0 %  #...................  parc
+        Transaction.commit                        0.1 ms    0 %  #...................  parc
+      VeloJpa.findByCodeStationOrderByIdenti      3.3 ms    1 %  #...................  parc
+        SELECT hai913i.tp3.parc.depot.jpa.Ve      1.6 ms    0 %  #...................  parc
+          SELECT parc.velo                        0.2 ms    0 %  #...................  parc
+  LocationJpa.countByCodeDepart                   2.6 ms    0 %  #...................  locations
+    SELECT hai913i.tp3.locations.depot.jpa.L      1.4 ms    0 %  #...................  locations
+      SELECT locations.location                   0.3 ms    0 %  #...................  locations
+--------------------------------------------------------------------------------------------
+services traverses : locations, parc
+tracers : io.opentelemetry.hibernate-6.0 | io.opentelemetry.tomcat-10.0 | io.opentelemetry.spring-data-1.8 | io.opentelemetry.java-http-client | io.opentelemetry.jdbc

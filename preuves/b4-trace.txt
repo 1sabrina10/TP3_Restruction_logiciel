@@ -1,0 +1,65 @@
+
+trace 7f16dbb5084969270cdb51c95b4df6f6   59 span(s)
+--------------------------------------------------------------------------------------------
+louer-velo                                      513.0 ms  100 %  ####################  velos-frontend
+  HTTP POST                                     419.0 ms   82 %  ################....  velos-frontend
+    POST /locations                             399.8 ms   78 %  ################....  locations
+      ouverture-location                        372.9 ms   73 %  ###############.....  locations
+        POST                                    102.5 ms   20 %  ####................  locations
+          POST /stations/{code}/retrait          87.5 ms   17 %  ###.................  parc
+            StationJpa.findById                   8.9 ms    2 %  #...................  parc
+              Session.find hai913i.tp3.parc.      3.0 ms    1 %  #...................  parc
+                SELECT parc.station               0.8 ms    0 %  #...................  parc
+              Transaction.commit                  3.9 ms    1 %  #...................  parc
+            VeloJpa.findByCodeStationAndEtat      6.4 ms    1 %  #...................  parc
+              SELECT hai913i.tp3.parc.depot.      4.1 ms    1 %  #...................  parc
+                SELECT parc.velo                  0.9 ms    0 %  #...................  parc
+            VeloJpa.findById                      4.3 ms    1 %  #...................  parc
+              Session.find hai913i.tp3.parc.      3.0 ms    1 %  #...................  parc
+                SELECT parc.velo                  0.7 ms    0 %  #...................  parc
+            Transaction.commit                   48.7 ms   10 %  ##..................  parc
+              UPDATE parc.velo                    4.0 ms    1 %  #...................  parc
+            VeloJpa.countByCodeStationAndEta      4.3 ms    1 %  #...................  parc
+              SELECT hai913i.tp3.parc.depot.      2.4 ms    0 %  #...................  parc
+                SELECT parc.velo                  0.8 ms    0 %  #...................  parc
+        LocationJpa.count                        73.4 ms   14 %  ###.................  locations
+          SELECT hai913i.tp3.locations.depot     26.8 ms    5 %  #...................  locations
+            SELECT locations.location             0.9 ms    0 %  #...................  locations
+        LocationJpa.save                         81.6 ms   16 %  ###.................  locations
+          Session.merge hai913i.tp3.location     73.4 ms   14 %  ###.................  locations
+            SELECT locations.location             0.6 ms    0 %  #...................  locations
+        Transaction.commit                       65.8 ms   13 %  ###.................  locations
+          INSERT locations.location               3.1 ms    1 %  #...................  locations
+  HTTP GET                                       58.0 ms   11 %  ##..................  velos-frontend
+    GET /stations                                46.2 ms    9 %  ##..................  locations
+      GET                                        31.8 ms    6 %  #...................  locations
+        GET /stations                            24.7 ms    5 %  #...................  parc
+          StationJpa.findAllByOrderByCodeAsc      4.5 ms    1 %  #...................  parc
+            SELECT hai913i.tp3.parc.depot.jp      2.7 ms    1 %  #...................  parc
+              SELECT parc.station                 0.3 ms    0 %  #...................  parc
+          VeloJpa.countByCodeStationAndEtat       2.8 ms    1 %  #...................  parc
+            SELECT hai913i.tp3.parc.depot.jp      1.4 ms    0 %  #...................  parc
+              SELECT parc.velo                    0.4 ms    0 %  #...................  parc
+          VeloJpa.countByCodeStationAndEtat       2.3 ms    0 %  #...................  parc
+            SELECT hai913i.tp3.parc.depot.jp      1.4 ms    0 %  #...................  parc
+              SELECT parc.velo                    0.5 ms    0 %  #...................  parc
+          VeloJpa.countByCodeStationAndEtat       1.8 ms    0 %  #...................  parc
+            SELECT hai913i.tp3.parc.depot.jp      1.0 ms    0 %  #...................  parc
+              SELECT parc.velo                    0.4 ms    0 %  #...................  parc
+          VeloJpa.countByCodeStationAndEtat       2.4 ms    0 %  #...................  parc
+            SELECT hai913i.tp3.parc.depot.jp      1.4 ms    0 %  #...................  parc
+              SELECT parc.velo                    0.4 ms    0 %  #...................  parc
+          VeloJpa.countByCodeStationAndEtat       2.5 ms    0 %  #...................  parc
+            SELECT hai913i.tp3.parc.depot.jp      1.4 ms    0 %  #...................  parc
+              SELECT parc.velo                    0.4 ms    0 %  #...................  parc
+          VeloJpa.countByCodeStationAndEtat       2.3 ms    0 %  #...................  parc
+            SELECT hai913i.tp3.parc.depot.jp      1.2 ms    0 %  #...................  parc
+              SELECT parc.velo                    0.4 ms    0 %  #...................  parc
+  HTTP GET                                       27.0 ms    5 %  #...................  velos-frontend
+    GET /locations                               13.9 ms    3 %  #...................  locations
+      LocationJpa.findAllByOrderByReferenceD      8.7 ms    2 %  #...................  locations
+        SELECT hai913i.tp3.locations.depot.j      7.0 ms    1 %  #...................  locations
+          SELECT locations.location               0.6 ms    0 %  #...................  locations
+--------------------------------------------------------------------------------------------
+services traverses : parc, velos-frontend, locations
+tracers : io.opentelemetry.spring-data-1.8 | io.opentelemetry.jdbc | io.opentelemetry.tomcat-10.0 | io.opentelemetry.hibernate-6.0 | velos-frontend | @opentelemetry/instrumentation-fetch | io.opentelemetry.java-http-client | io.opentelemetry.opentelemetry-instrumentation-annotations-1.16

@@ -1,0 +1,14 @@
+
+> velos-tp3@1.0.0 parc:otel
+> node scripts/demarrer.mjs parc -javaagent:observabilite/agent/opentelemetry-javaagent.jar -Dotel.service.name=parc -Dotel.exporter.otlp.endpoint=http://localhost:4317 -Dotel.exporter.otlp.protocol=grpc -Dotel.metrics.exporter=none -Dotel.logs.exporter=none
+
+demarrage du service « parc » sur le port 8081 — Ctrl-C pour arreter
+arguments JVM supplementaires : -javaagent:observabilite/agent/opentelemetry-javaagent.jar -Dotel.service.name=parc -Dotel.exporter.otlp.endpoint=http://localhost:4317 -Dotel.exporter.otlp.protocol=grpc -Dotel.metrics.exporter=none -Dotel.logs.exporter=none
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[otel.javaagent 2026-12-02 21:45:19:553 +0100] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.32.0
+21:45:28.408 INFO  trace_id= span_id= h.t.parc.Application Starting Application v1.0.0 using Java 25.0.5.1 with PID 50666 (/home/user/velos-tp3-travail/tp3/parc/target/parc.jar started by user in /home/user/velos-tp3-travail/tp3) 
+21:45:28.454 INFO  trace_id= span_id= h.t.parc.Application No active profile set, falling back to 1 default profile: "default" 
+21:45:43.532 INFO  trace_id= span_id= h.t.parc.Application Started Application in 16.33 seconds (process running for 24.311) 
+21:46:55.625 WARN  trace_id=71c1065d907e7494a7d8a23c2d7219ea span_id=710a357d1f9e3976 h.t.p.a.GestionErreurs mouvement.refuse cause="AUCUN_VELO" statut="409"
+21:46:55.710 WARN  trace_id=912f75634896f3a12d38cabfb9a6ea58 span_id=0ce9e9be1feece26 h.t.p.a.GestionErreurs mouvement.refuse cause="STATION_HORS_SERVICE" statut="503"
+21:46:55.747 WARN  trace_id=f12166118c178585493ee8d56659ff7e span_id=beb48ae0606edb52 h.t.p.a.GestionErreurs mouvement.refuse cause="STATION_INTROUVABLE" statut="404"

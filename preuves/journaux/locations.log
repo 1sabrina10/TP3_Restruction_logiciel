@@ -1,0 +1,9 @@
+demarrage du service « locations » sur le port 8080 — Ctrl-C pour arreter
+arguments JVM supplementaires : -javaagent:/home/user/velos-tp3-travail/tp3/observabilite/agent/opentelemetry-javaagent.jar -Dotel.service.name=locations -Dotel.exporter.otlp.endpoint=http://localhost:4317 -Dotel.exporter.otlp.protocol=grpc -Dotel.metrics.exporter=none -Dotel.logs.exporter=none
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[otel.javaagent 2026-12-02 01:09:40:212 +0100] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.32.0
+01:09:43.212 INFO  trace_id= span_id= h.t.l.Application Starting Application v1.0.0 using Java 25.0.5.1 with PID 109655 (/home/user/velos-tp3-travail/tp3/locations/target/locations.jar started by user in /home/user/velos-tp3-travail/tp3) 
+01:09:43.225 INFO  trace_id= span_id= h.t.l.Application No active profile set, falling back to 1 default profile: "default" 
+01:09:46.879 INFO  trace_id= span_id= h.t.l.Application Started Application in 4.084 seconds (process running for 6.784) 
+01:10:09.871 INFO  trace_id=1bb7efc22a1100252c8aad8d1a852a56 span_id=dcf40e4edb280c59 h.t.l.s.ServiceLocations location.ouverte reference="L-0001" station.depart="ST-COMEDIE" velo="V-0006" abonne.domaine="etu.umontpellier.fr"
+01:10:13.837 INFO  trace_id=7048b4015ec30f7034ae87539c94cd28 span_id=403104db99387700 h.t.l.s.ServiceLocations location.restituee reference="L-0001" station.arrivee="ST-ARCEAUX" duree.minutes="1" montant.centimes="105"

@@ -1,0 +1,3 @@
+trace 7f16dbb5084969270cdb51c95b4df6f6 : 1 ligne(s) de journaux/locations.log
+--------------------------------------------------------------------------------------------
+   13 | 21:35:23.973 INFO  trace_id=7f16dbb5084969270cdb51c95b4df6f6 span_id=8e7bebc484ccfccb h.t.l.s.ServiceLocations location.ouverte reference="L-0001" station.depart="ST-ARCEAUX" velo="V-0001" abonne.domaine="etu.umontpellier.fr"

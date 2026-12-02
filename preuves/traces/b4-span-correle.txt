@@ -1,0 +1,1 @@
+"spanId":"403104db99387700","parentSpanId":"f58b6be32f33fe77","flags":257,"name":"cloture-location","kind":1,"startTimeUnixNano":"1796170213744333451","endTimeUnixNano":"1796170213837237013","attributes":[{"key":"duree.minutes","value":{"intValue":"1"

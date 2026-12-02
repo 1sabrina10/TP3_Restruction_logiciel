@@ -1,0 +1,13 @@
+{
+  "name": "velos-tp3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "parc": "node scripts/demarrer.mjs parc",
+    "locations": "node scripts/demarrer.mjs locations",
+    "frontend": "cd frontend && npm start",
+    "parc:otel": "node scripts/demarrer.mjs parc -javaagent:observabilite/agent/opentelemetry-javaagent.jar -Dotel.service.name=parc -Dotel.exporter.otlp.endpoint=http://localhost:4317 -Dotel.exporter.otlp.protocol=grpc -Dotel.metrics.exporter=none -Dotel.logs.exporter=none",
+    "locations:otel": "node scripts/demarrer.mjs locations -javaagent:observabilite/agent/opentelemetry-javaagent.jar -Dotel.service.name=locations -Dotel.exporter.otlp.endpoint=http://localhost:4317 -Dotel.exporter.otlp.protocol=grpc -Dotel.metrics.exporter=none -Dotel.logs.exporter=none"
+  }
+}

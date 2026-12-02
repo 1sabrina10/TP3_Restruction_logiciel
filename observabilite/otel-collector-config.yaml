@@ -1,0 +1,33 @@
+# Le Collector reçoit (OTLP), traite (batch) et exporte vers Jaeger.
+# Rien d'autre ne parle à Jaeger.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+        # Nécessaire en B3 : le navigateur (http://localhost:4200) envoie ses spans en HTTP.
+        cors:
+          allowed_origins:
+            - http://localhost:4200
+          allowed_headers:
+            - "*"
+
+processors:
+  batch: {}
+
+exporters:
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlp/jaeger, debug]

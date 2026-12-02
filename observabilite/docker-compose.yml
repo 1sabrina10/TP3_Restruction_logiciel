@@ -1,0 +1,16 @@
+# Chaîne d'observabilité du TP3. Versions épinglées.
+services:
+  jaeger:
+    image: jaegertracing/jaeger:2.22.0
+    ports:
+      - "16686:16686"   # interface web
+  collector:
+    image: otel/opentelemetry-collector:0.162.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./otel-collector-config.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "4317:4317"     # OTLP gRPC (agents Java)
+      - "4318:4318"     # OTLP HTTP (navigateur, en B3)
+    depends_on:
+      - jaeger

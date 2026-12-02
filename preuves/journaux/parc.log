@@ -1,0 +1,7 @@
+demarrage du service « parc » sur le port 8081 — Ctrl-C pour arreter
+arguments JVM supplementaires : -javaagent:/home/user/velos-tp3-travail/tp3/observabilite/agent/opentelemetry-javaagent.jar -Dotel.service.name=parc -Dotel.exporter.otlp.endpoint=http://localhost:4317 -Dotel.exporter.otlp.protocol=grpc -Dotel.metrics.exporter=none -Dotel.logs.exporter=none
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[otel.javaagent 2026-12-02 01:08:58:059 +0100] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.32.0
+01:09:01.026 INFO  trace_id= span_id= h.t.parc.Application Starting Application v1.0.0 using Java 25.0.5.1 with PID 109435 (/home/user/velos-tp3-travail/tp3/parc/target/parc.jar started by user in /home/user/velos-tp3-travail/tp3) 
+01:09:01.038 INFO  trace_id= span_id= h.t.parc.Application No active profile set, falling back to 1 default profile: "default" 
+01:09:04.633 INFO  trace_id= span_id= h.t.parc.Application Started Application in 4.007 seconds (process running for 6.697) 

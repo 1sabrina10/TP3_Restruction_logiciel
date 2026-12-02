@@ -1,0 +1,38 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/usr/share/maven/lib/guava.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--------------------------< [0;36mhai913i.tp3:parc[0;1m >--------------------------[m
+[[1;34mINFO[m] [1mBuilding TP3 — service du parc de vélos 1.0.0[m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m>>> [0;32mspring-boot-maven-plugin:4.1.1:run[m [1m(default-cli)[0;1m > [0;1mtest-compile[m @ [36mparc[0;1m >>>[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.5.0:resources[m [1m(default-resources)[m @ [36mparc[0;1m ---[m
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;34mINFO[m] Copying 0 resource from src/main/resources to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.15.0:compile[m [1m(default-compile)[m @ [36mparc[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.5.0:testResources[m [1m(default-testResources)[m @ [36mparc[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/user/velos-tp3-travail/tp3/parc/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.15.0:testCompile[m [1m(default-testCompile)[m @ [36mparc[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m<<< [0;32mspring-boot-maven-plugin:4.1.1:run[m [1m(default-cli)[0;1m < [0;1mtest-compile[m @ [36mparc[0;1m <<<[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mspring-boot-maven-plugin:4.1.1:run[m [1m(default-cli)[m @ [36mparc[0;1m ---[m
+[[1;34mINFO[m] Attaching agents: []
+12:27:48.123 INFO  [,] h.t.parc.Application Starting Application using Java 25.0.5.1 with PID 12982 (/home/user/velos-tp3-travail/tp3/parc/target/classes started by user in /home/user/velos-tp3-travail/tp3/parc) 
+12:27:48.137 INFO  [,] h.t.parc.Application No active profile set, falling back to 1 default profile: "default" 
+12:27:52.809 INFO  [,] h.t.parc.Application Started Application in 5.164 seconds (process running for 5.544) 
+12:28:29.847 WARN  [,] h.t.p.a.GestionErreurs mouvement.refuse cause="AUCUN_VELO" statut="409"
+12:28:29.916 WARN  [,] h.t.p.a.GestionErreurs mouvement.refuse cause="STATION_HORS_SERVICE" statut="503"
+12:28:29.950 WARN  [,] h.t.p.a.GestionErreurs mouvement.refuse cause="STATION_INTROUVABLE" statut="404"
+12:28:30.205 WARN  [,] h.t.p.a.GestionErreurs mouvement.refuse cause="AUCUN_VELO" statut="409"
+12:28:30.225 WARN  [,] h.t.p.a.GestionErreurs mouvement.refuse cause="STATION_HORS_SERVICE" statut="503"

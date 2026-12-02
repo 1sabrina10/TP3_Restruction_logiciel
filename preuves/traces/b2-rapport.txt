@@ -1,0 +1,24 @@
+
+trace 02dee435ccf4c4a3eee8b025bf451af1   18 span(s)
+--------------------------------------------------------------------------------------------
+GET /locations/{reference}/rapport              530.4 ms  100 %  ####################  locations
+  LocationJpa.findById                            3.6 ms    1 %  #...................  locations
+    Session.find hai913i.tp3.locations.depot      2.1 ms    0 %  #...................  locations
+      SELECT locations.location                   0.4 ms    0 %  #...................  locations
+    Transaction.commit                            0.4 ms    0 %  #...................  locations
+  GET                                           517.7 ms   98 %  ####################  locations
+    GET /stations/{code}/indice-rotation        512.4 ms   97 %  ###################.  parc
+      StationJpa.findById                         3.5 ms    1 %  #...................  parc
+        Session.find hai913i.tp3.parc.depot.      1.5 ms    0 %  #...................  parc
+          SELECT parc.station                     0.4 ms    0 %  #...................  parc
+        Transaction.commit                        0.6 ms    0 %  #...................  parc
+      VeloJpa.findByCodeStationOrderByIdenti      3.3 ms    1 %  #...................  parc
+        SELECT hai913i.tp3.parc.depot.jpa.Ve      2.0 ms    0 %  #...................  parc
+          SELECT parc.velo                        0.5 ms    0 %  #...................  parc
+      consolidation-indice-rotation             500.2 ms   94 %  ###################.  parc
+  LocationJpa.countByCodeDepart                   3.5 ms    1 %  #...................  locations
+    SELECT hai913i.tp3.locations.depot.jpa.L      1.8 ms    0 %  #...................  locations
+      SELECT locations.location                   0.6 ms    0 %  #...................  locations
+--------------------------------------------------------------------------------------------
+services traverses : parc, locations
+tracers : io.opentelemetry.tomcat-10.0 | io.opentelemetry.jdbc | io.opentelemetry.spring-data-1.8 | io.opentelemetry.opentelemetry-instrumentation-annotations-1.16 | io.opentelemetry.hibernate-6.0 | io.opentelemetry.java-http-client

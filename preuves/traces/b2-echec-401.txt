@@ -1,0 +1,8 @@
+
+trace f67bdf037c5768d444897db7077abdab   2 span(s)
+--------------------------------------------------------------------------------------------
+POST /locations                                   5.2 ms  100 %  ####################  locations
+  ouverture-location                              0.5 ms    9 %  ##..................  locations  ERREUR
+--------------------------------------------------------------------------------------------
+services traverses : locations
+tracers : io.opentelemetry.opentelemetry-instrumentation-annotations-1.16 | io.opentelemetry.tomcat-10.0

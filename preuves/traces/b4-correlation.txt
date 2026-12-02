@@ -1,0 +1,3 @@
+trace 7048b4015ec30f7034ae87539c94cd28 : 1 ligne(s) de journaux/locations.log
+--------------------------------------------------------------------------------------------
+    9 | 01:10:13.837 INFO  trace_id=7048b4015ec30f7034ae87539c94cd28 span_id=403104db99387700 h.t.l.s.ServiceLocations location.restituee reference="L-0001" station.arrivee="ST-ARCEAUX" duree.minutes="1" montant.centimes="105"

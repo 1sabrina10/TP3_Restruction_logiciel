@@ -1,0 +1,6 @@
+journaux/parc.log:[otel.javaagent 2026-12-01 14:27:16:701 +0100] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.32.0
+journaux/locations.log:[otel.javaagent 2026-12-01 14:27:30:200 +0100] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.32.0
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+15:05:51.874 WARN  [d536cc6726f7839fe58807c855f3ea65,7ab6e81c7ef7aad0] h.t.l.a.GestionErreurs location.refusee etape="abonne" cause="AbonneRefuse" statut="401"
+15:05:52.417 INFO  [483ce2d929c604006b18ee3d45500eff,29d8870229d92f28] h.t.l.s.ServiceLocations location.restituee reference="L-0003" station.arrivee="ST-ARCEAUX" duree.minutes="1" montant.centimes="105"
