@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: hai913i.tp3.parc.service.ServiceParcTest
--------------------------------------------------------------------------------
-Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.344 s -- in hai913i.tp3.parc.service.ServiceParcTest

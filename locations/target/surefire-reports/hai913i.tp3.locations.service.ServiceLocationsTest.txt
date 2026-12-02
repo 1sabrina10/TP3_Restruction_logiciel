@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: hai913i.tp3.locations.service.ServiceLocationsTest
--------------------------------------------------------------------------------
-Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.193 s -- in hai913i.tp3.locations.service.ServiceLocationsTest

@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: hai913i.tp3.locations.service.TarifTest
--------------------------------------------------------------------------------
-Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.168 s -- in hai913i.tp3.locations.service.TarifTest
